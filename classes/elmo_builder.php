@@ -19,6 +19,7 @@ namespace local_emp;
 defined('MOODLE_INTERNAL') || die;
 
 require('././vendor/autoload.php');
+require_once($CFG->libdir . '/pdflib.php');
 
 use RobRichards\XMLSecLibs\XMLSecurityDSig;
 use RobRichards\XMLSecLibs\XMLSecurityKey;
@@ -90,12 +91,12 @@ class elmo_builder {
     }
 
     private function build_elmo() {
-        $xml = new \DOMDocument('1.0', 'UTF-8');
+	    $xml = new \DOMDocument('1.0', 'UTF-8');
         $root = $xml->createElement('elmo');
         $xml->appendChild($root);
-        $xml->createAttributeNS(self::XMLNS_NAMESPACE, 'xmlns');
-        $xml->createAttributeNS(self::XSI_NAMESPACE, 'xsi:schemaLocation');
-        $root->setAttributeNS(self::XSI_NAMESPACE, 'schemaLocation', self::SCHMEMALOCATION);
+        $root->setAttribute('xmlns', self::XMLNS_NAMESPACE);
+        $root->setAttribute('xsi:schemaLocation', self::SCHMEMALOCATION);
+        $root->setAttribute('xmlns:xsi', self::XSI_NAMESPACE);
 
         // Build generatedDate. Example: 2015-10-31T12:00:00+02:00.
         // Backup: Fromat '%Y-%m-%0dT%T%z'.
